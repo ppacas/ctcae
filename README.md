@@ -1,12 +1,10 @@
 # CTCAE — český vyhledávač nežádoucích účinků
 
-Jednoduchý jednoúborový HTML nástroj pro rychlé vyhledávání nežádoucích účinků dle klasifikace CTCAE (Common Terminology Criteria for Adverse Events) v češtině. Obsahuje verze **v5.0** (NCI/NIH, listopad 2017) a **v6.0** (NCI/NIH, leden 2026), mezi kterými lze přepínat.
+Jednoduchý HTML nástroj pro rychlé vyhledávání nežádoucích účinků dle klasifikace CTCAE (Common Terminology Criteria for Adverse Events) v češtině. Obsahuje verze **v5.0** (NCI/NIH, listopad 2017) a **v6.0** (NCI/NIH, leden 2026), mezi kterými lze přepínat.
 
 ## Použití
 
 Otevřete [`index.html`](index.html) v jakémkoli prohlížeči. Žádný server ani instalace.
-
-Nasazení na GitHub Pages: zapnout v *Settings → Pages → Deploy from branch → main*; index.html je v kořeni.
 
 ## Funkce
 
@@ -30,8 +28,9 @@ Nasazení na GitHub Pages: zapnout v *Settings → Pages → Deploy from branch 
 | `extract_v6.py` | xlsx → `ctcae_v6.json` |
 | `build.py` | JSON + překlady → `index.html` |
 | `CTCAE_v5.0.csv` | Oficiální zdrojová data NCI (v5) |
+| `CTCAE v6.0 Final Clean-Tracked-Mapping_w_OS_Jan2026.xlsx` | Oficiální zdrojová data NCI (v6) |
 
-Po editaci `translations_cs.json` přebuďte HTML:
+Po editaci `translations_cs.json` obnovte HTML:
 
 ```bash
 python3 build.py
