@@ -11,11 +11,31 @@ PHRASES = TR.get("phrases", {})
 DETAILS = TR.get("details", {})
 TR_FIELDS = ["grade_1", "grade_2", "grade_3", "grade_4", "grade_5", "definition", "navigational_note"]
 
+CHANGE_TOKENS = [
+    ("Clarification", "Upřesnění"),
+    ("Addition", "Doplnění"),
+    ("Deletion", "Odstranění"),
+    ("Primary SOC change", "Změna primárního SOC"),
+    ("Navigational note", "Navigační poznámka"),
+    ("Definition", "Definice"),
+    ("Grade", "Stupeň"),
+    ("Term", "Termín"),
+]
+
+
+def translate_change(en: str) -> str:
+    cs = en
+    for src, dst in CHANGE_TOKENS:
+        cs = cs.replace(src, dst)
+    return cs
+
+
 translated_fields = 0
 total_fields = 0
 for ae in DATA:
     ae["soc_cs"] = TR["soc"].get(ae["soc"], "")
     ae["term_cs"] = TR["terms"].get(ae["meddra_code"], "")
+    ae["change_cs"] = translate_change(ae["change"]) if ae["change"] else ""
     overrides = DETAILS.get(ae["meddra_code"], {})
     for f in TR_FIELDS:
         en = ae[f].strip()
@@ -333,7 +353,8 @@ function renderAE(ae, queryRaw) {
   if (def.text) meta += '<div class="meta-row"><span class="meta-label">Definice:</span>' + def.html + '</div>';
   const nav = pickText(ae.navigational_note, ae.navigational_note_cs);
   if (nav.text) meta += '<div class="meta-row"><span class="meta-label">Navigační poznámka:</span>' + nav.html + '</div>';
-  if (ae.change) meta += '<div class="meta-row"><span class="meta-label">Změna ve verzi 5.0:</span>' + escapeHtml(ae.change) + '</div>';
+  const chg = pickText(ae.change, ae.change_cs);
+  if (chg.text) meta += '<div class="meta-row"><span class="meta-label">Změna ve verzi 5.0:</span>' + chg.html + '</div>';
 
   return '<details class="ae">'
     + '<summary>'

@@ -75,9 +75,9 @@
     "Severe or medically significant but not immediately life-threatening; hospitalization or prolongation of existing hospitalization indicated": "Závažné nebo medicínsky významné, avšak bezprostředně neohrožující život; indikována hospitalizace nebo prodloužení stávající hospitalizace",
     "Moderate bleeding; medical intervention indicated": "Středně závažné krvácení; indikována medikamentózní intervence",
     "Transfusion indicated; invasive intervention indicated": "Indikována transfuze; indikována invazivní intervence",
-    ">ULN - 1.5 x ULN": ">ULN – 1,5× ULN",
-    ">5.0 - 20.0 x ULN if baseline was normal; >5.0 - 20.0 x baseline if baseline was abnormal": ">5,0–20,0× ULN, byla-li výchozí hodnota normální; >5,0–20,0× výchozí hodnota, byla-li výchozí abnormální",
-    ">20.0 x ULN if baseline was normal; >20.0 x baseline if baseline was abnormal": ">20,0× ULN, byla-li výchozí hodnota normální; >20,0× výchozí hodnota, byla-li výchozí abnormální",
+    ">ULN - 1.5 x ULN": ">HLN – 1,5× HLN",
+    ">5.0 - 20.0 x ULN if baseline was normal; >5.0 - 20.0 x baseline if baseline was abnormal": ">5,0–20,0× HLN, byla-li výchozí hodnota normální; >5,0–20,0× výchozí hodnota, byla-li výchozí abnormální",
+    ">20.0 x ULN if baseline was normal; >20.0 x baseline if baseline was abnormal": ">20,0× HLN, byla-li výchozí hodnota normální; >20,0× výchozí hodnota, byla-li výchozí abnormální",
     "Severe symptoms; limiting self care ADL; elective operative intervention indicated": "Závažné příznaky; omezují sebeobsluhu (ADL); indikována plánovaná operační intervence",
     "Moderate symptoms; medical intervention indicated; limiting instrumental ADL": "Středně závažné příznaky; indikována medikamentózní intervence; omezují instrumentální ADL",
     "Asymptomatic valvular thickening with or without mild valvular regurgitation or stenosis by imaging": "Asymptomatické ztluštění chlopně s mírnou regurgitací či stenózou (nebo bez) dle zobrazovacího vyšetření",
@@ -1015,7 +1015,7 @@
       "definition": "Porucha charakterizovaná systémovou patologickou aktivací srážecích mechanismů krve, která vede ke vzniku trombů v celém těle. V důsledku spotřeby trombocytů a koagulačních faktorů dochází ke zvýšenému riziku krvácení."
     },
     "10014950": {
-      "grade_1": ">ULN a >výchozí hodnota",
+      "grade_1": ">HLN a >výchozí hodnota",
       "grade_3": "Zahájena léčba kortikoidy",
       "definition": "Porucha charakterizovaná laboratorními nálezy svědčícími o zvýšeném počtu eozinofilů v krvi."
     },
@@ -1043,7 +1043,7 @@
       "definition": "Porucha charakterizovaná pocitem výrazného nepohodlí v lymfatické uzlině."
     },
     "10027506": {
-      "grade_2": ">ULN",
+      "grade_2": ">HLN",
       "grade_3": "Vyžaduje urgentní intervenci",
       "definition": "Porucha charakterizovaná laboratorními nálezy svědčícími o zvýšené hladině methemoglobinu v krvi."
     },
@@ -1693,7 +1693,7 @@
     },
     "10020772": {
       "grade_1": "Dospělí: systolický TK 120–139 mmHg nebo diastolický TK 80–89 mmHg;\n\nDěti: systolický/diastolický TK >90. percentilu, ale <95. percentilu;\n\nAdolescenti: TK ≥120/80 i při <95. percentilu",
-      "grade_2": "Dospělí: systolický TK 140–159 mmHg nebo diastolický TK 90–99 mmHg, byla-li předchozí hodnota v normě; indikována změna stávající medikamentózní léčby; rekurentní nebo perzistující (≥24 h); symptomatický vzestup o >20 mmHg (diastolický) nebo na >140/90 mmHg; zahájena monoterapie;\n\nDěti a adolescenti: rekurentní nebo perzistující (≥24 h) TK >ULN; indikována monoterapie; systolický a/nebo diastolický TK mezi 95. percentilem a 5 mmHg nad 99. percentilem;\n\nAdolescenti: systolický 130–139 nebo diastolický 80–89 i při <95. percentilu",
+      "grade_2": "Dospělí: systolický TK 140–159 mmHg nebo diastolický TK 90–99 mmHg, byla-li předchozí hodnota v normě; indikována změna stávající medikamentózní léčby; rekurentní nebo perzistující (≥24 h); symptomatický vzestup o >20 mmHg (diastolický) nebo na >140/90 mmHg; zahájena monoterapie;\n\nDěti a adolescenti: rekurentní nebo perzistující (≥24 h) TK >HLN; indikována monoterapie; systolický a/nebo diastolický TK mezi 95. percentilem a 5 mmHg nad 99. percentilem;\n\nAdolescenti: systolický 130–139 nebo diastolický 80–89 i při <95. percentilu",
       "grade_3": "Dospělí: systolický TK ≥160 mmHg nebo diastolický TK ≥100 mmHg; indikována medikamentózní intervence; indikována kombinace více léků nebo intenzivnější léčba než dosud;\n\nDěti a adolescenti: systolický a/nebo diastolický >5 mmHg nad 99. percentilem",
       "grade_4": "Dospělí i děti: život ohrožující následky (např. maligní hypertenze, přechodný nebo trvalý neurologický deficit, hypertenzní krize); indikována urgentní intervence",
       "definition": "Porucha charakterizovaná patologickým zvýšením krevního tlaku."
@@ -1793,7 +1793,7 @@
       "definition": "Porucha charakterizovaná příznaky včetně závažného edému, proteinurie a hypoalbuminémie; svědčí pro renální dysfunkci."
     },
     "10037032": {
-      "grade_1": "1+ proteinurie; bílkovina v moči ≥ULN – <1,0 g/24 h",
+      "grade_1": "1+ proteinurie; bílkovina v moči ≥HLN – <1,0 g/24 h",
       "grade_2": "Dospělí: 2+ a 3+ proteinurie; bílkovina v moči 1,0 – <3,5 g/24 h;\n\nDěti: poměr bílkovina/kreatinin v moči (P/C) 0,5–1,9",
       "grade_3": "Dospělí: bílkovina v moči ≥3,5 g/24 h; 4+ proteinurie;\n\nDěti: poměr bílkovina/kreatinin v moči (P/C) >1,9",
       "definition": "Porucha charakterizovaná laboratorními nálezy přítomnosti nadměrného množství bílkoviny v moči. Převažuje albumin, ale i globulin.",
@@ -1993,7 +1993,7 @@
       "definition": "Porucha charakterizovaná neschopností správně metabolizovat glukózu."
     },
     "10020587": {
-      "grade_1": "Korigovaná sérová koncentrace vápníku >ULN – 11,5 mg/dl; >ULN – 2,9 mmol/l; ionizovaný vápník >ULN – 1,5 mmol/l",
+      "grade_1": "Korigovaná sérová koncentrace vápníku >HLN – 11,5 mg/dl; >HLN – 2,9 mmol/l; ionizovaný vápník >HLN – 1,5 mmol/l",
       "grade_2": "Korigovaná sérová koncentrace vápníku >11,5–12,5 mg/dl; >2,9–3,1 mmol/l; ionizovaný vápník >1,5–1,6 mmol/l; symptomatická",
       "grade_3": "Korigovaná sérová koncentrace vápníku >12,5–13,5 mg/dl; >3,1–3,4 mmol/l; ionizovaný vápník >1,6–1,8 mmol/l; indikována hospitalizace",
       "grade_4": "Korigovaná sérová koncentrace vápníku >13,5 mg/dl; >3,4 mmol/l; ionizovaný vápník >1,8 mmol/l; život ohrožující následky",
@@ -2006,7 +2006,7 @@
       "definition": "Porucha charakterizovaná laboratorními nálezy zvýšení koncentrace krevního cukru. Obvykle je projevem diabetes mellitus nebo poruchy glukózové tolerance."
     },
     "10020647": {
-      "grade_1": ">ULN – 5,5 mmol/l",
+      "grade_1": ">HLN – 5,5 mmol/l",
       "grade_2": ">5,5–6,0 mmol/l; zahájena intervence",
       "grade_3": ">6,0–7,0 mmol/l; indikována hospitalizace",
       "grade_4": ">7,0 mmol/l; život ohrožující následky",
@@ -2019,13 +2019,13 @@
       "definition": "Porucha charakterizovaná laboratorními nálezy zvýšení koncentrace lipidů v krvi."
     },
     "10020670": {
-      "grade_1": ">ULN – 3,0 mg/dl; >ULN – 1,23 mmol/l",
+      "grade_1": ">HLN – 3,0 mg/dl; >HLN – 1,23 mmol/l",
       "grade_3": ">3,0–8,0 mg/dl; >1,23–3,30 mmol/l",
       "grade_4": ">8,0 mg/dl; >3,30 mmol/l; život ohrožující následky",
       "definition": "Porucha charakterizovaná laboratorními nálezy zvýšení koncentrace hořčíku v krvi."
     },
     "10020680": {
-      "grade_1": ">ULN – 150 mmol/l",
+      "grade_1": ">HLN – 150 mmol/l",
       "grade_2": ">150–155 mmol/l; zahájena intervence",
       "grade_3": ">155–160 mmol/l; indikována hospitalizace",
       "grade_4": ">160 mmol/l; život ohrožující následky",
@@ -2045,8 +2045,8 @@
       "definition": "Porucha charakterizovaná laboratorními nálezy zvýšení koncentrace triglyceridů v krvi."
     },
     "10020907": {
-      "grade_1": ">ULN bez fyziologických následků",
-      "grade_3": ">ULN s fyziologickými následky",
+      "grade_1": ">HLN bez fyziologických následků",
+      "grade_3": ">HLN s fyziologickými následky",
       "definition": "Porucha charakterizovaná laboratorními nálezy zvýšení koncentrace kyseliny močové."
     },
     "10020943": {
@@ -2112,23 +2112,23 @@
     },
 
     "10000636": {
-      "grade_2": ">1,5–2,5× ULN",
-      "grade_3": ">2,5× ULN; krvácení",
+      "grade_2": ">1,5–2,5× HLN",
+      "grade_3": ">2,5× HLN; krvácení",
       "definition": "Nález laboratorního vyšetření, kdy je parciální tromboplastinový čas vyšší než kontrolní hodnota. Jako možný ukazatel koagulopatie může prodloužení aPTT provázet různá onemocnění a poruchy, primární i související s léčbou."
     },
     "10001551": {
-      "grade_1": ">ULN – 3,0× ULN, byla-li výchozí hodnota normální; 1,5–3,0× výchozí hodnota, byla-li výchozí abnormální",
-      "grade_2": ">3,0–5,0× ULN, byla-li výchozí hodnota normální; >3,0–5,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_1": ">HLN – 3,0× HLN, byla-li výchozí hodnota normální; 1,5–3,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_2": ">3,0–5,0× HLN, byla-li výchozí hodnota normální; >3,0–5,0× výchozí hodnota, byla-li výchozí abnormální",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšení hladiny alaninaminotransferázy (ALT, dříve SGPT) v krevním vzorku."
     },
     "10001675": {
-      "grade_1": ">ULN – 2,5× ULN, byla-li výchozí hodnota normální; 2,0–2,5× výchozí hodnota, byla-li výchozí abnormální",
-      "grade_2": ">2,5–5,0× ULN, byla-li výchozí hodnota normální; >2,5–5,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_1": ">HLN – 2,5× HLN, byla-li výchozí hodnota normální; 2,0–2,5× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_2": ">2,5–5,0× HLN, byla-li výchozí hodnota normální; >2,5–5,0× výchozí hodnota, byla-li výchozí abnormální",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšení hladiny alkalické fosfatázy v krevním vzorku."
     },
     "10003481": {
-      "grade_1": ">ULN – 3,0× ULN, byla-li výchozí hodnota normální; 1,5–3,0× výchozí hodnota, byla-li výchozí abnormální",
-      "grade_2": ">3,0–5,0× ULN, byla-li výchozí hodnota normální; >3,0–5,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_1": ">HLN – 3,0× HLN, byla-li výchozí hodnota normální; 1,5–3,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_2": ">3,0–5,0× HLN, byla-li výchozí hodnota normální; >3,0–5,0× výchozí hodnota, byla-li výchozí abnormální",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšení hladiny aspartátaminotransferázy (AST, dříve SGOT) v krevním vzorku."
     },
     "10005332": {
@@ -2140,10 +2140,10 @@
       "navigational_note": "Zvažte také Poruchy metabolismu a výživy – Acidóza nebo Alkalóza."
     },
     "10005364": {
-      "grade_1": ">ULN – 1,5× ULN, byla-li výchozí hodnota normální; >1,0–1,5× výchozí hodnota, byla-li výchozí abnormální",
-      "grade_2": ">1,5–3,0× ULN, byla-li výchozí hodnota normální; >1,5–3,0× výchozí hodnota, byla-li výchozí abnormální",
-      "grade_3": ">3,0–10,0× ULN, byla-li výchozí hodnota normální; >3,0–10,0× výchozí hodnota, byla-li výchozí abnormální",
-      "grade_4": ">10,0× ULN, byla-li výchozí hodnota normální; >10,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_1": ">HLN – 1,5× HLN, byla-li výchozí hodnota normální; >1,0–1,5× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_2": ">1,5–3,0× HLN, byla-li výchozí hodnota normální; >1,5–3,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_3": ">3,0–10,0× HLN, byla-li výchozí hodnota normální; >3,0–10,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_4": ">10,0× HLN, byla-li výchozí hodnota normální; >10,0× výchozí hodnota, byla-li výchozí abnormální",
       "definition": "Nález laboratorního vyšetření svědčící o abnormálně vysoké hladině bilirubinu v krvi. Nadbytek bilirubinu je spojován se žloutenkou."
     },
     "10005452": {
@@ -2153,7 +2153,7 @@
       "definition": "Nález laboratorního vyšetření svědčící o abnormální hladině gonadotropinů v krevním vzorku."
     },
     "10005630": {
-      "grade_1": ">ULN",
+      "grade_1": ">HLN",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšené hladině laktátdehydrogenázy v krevním vzorku."
     },
     "10005778": {
@@ -2184,23 +2184,23 @@
       "definition": "Nález laboratorního vyšetření svědčící o snížené hladině CD4 lymfocytů v krevním vzorku."
     },
     "10008661": {
-      "grade_1": ">ULN – 300 mg/dl; >ULN – 7,75 mmol/l",
+      "grade_1": ">HLN – 300 mg/dl; >HLN – 7,75 mmol/l",
       "grade_2": ">300–400 mg/dl; >7,75–10,34 mmol/l",
       "grade_3": ">400–500 mg/dl; >10,34–12,92 mmol/l",
       "grade_4": ">500 mg/dl; >12,92 mmol/l",
       "definition": "Nález laboratorního vyšetření svědčící o vyšší než normální hladině cholesterolu v krevním vzorku."
     },
     "10011268": {
-      "grade_1": ">ULN – 2,5× ULN",
-      "grade_2": ">2,5×–5× ULN",
-      "grade_3": ">5×–10× ULN",
-      "grade_4": ">10× ULN",
+      "grade_1": ">HLN – 2,5× HLN",
+      "grade_2": ">2,5×–5× HLN",
+      "grade_3": ">5×–10× HLN",
+      "grade_4": ">10× HLN",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšené hladině kreatinkinázy (CK) v krevním vzorku."
     },
     "10011368": {
-      "grade_2": ">1,5–3,0× výchozí hodnota; >1,5–3,0× ULN",
-      "grade_3": ">3,0× výchozí hodnota; >3,0–6,0× ULN",
-      "grade_4": ">6,0× ULN",
+      "grade_2": ">1,5–3,0× výchozí hodnota; >1,5–3,0× HLN",
+      "grade_3": ">3,0× výchozí hodnota; >3,0–6,0× HLN",
+      "grade_4": ">6,0× HLN",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšené hladině kreatininu v biologickém vzorku.",
       "navigational_note": "Zvažte také Poruchy ledvin a močových cest – Akutní poškození ledvin."
     },
@@ -2239,8 +2239,8 @@
       "navigational_note": "Zvažte také Respirační, hrudní a mediastinální poruchy – Respirační selhání nebo Dušnost."
     },
     "10056910": {
-      "grade_1": ">ULN – 2,5× ULN, byla-li výchozí hodnota normální; 2,0–2,5× výchozí hodnota, byla-li výchozí abnormální",
-      "grade_2": ">2,5–5,0× ULN, byla-li výchozí hodnota normální; >2,5–5,0× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_1": ">HLN – 2,5× HLN, byla-li výchozí hodnota normální; 2,0–2,5× výchozí hodnota, byla-li výchozí abnormální",
+      "grade_2": ">2,5–5,0× HLN, byla-li výchozí hodnota normální; >2,5–5,0× výchozí hodnota, byla-li výchozí abnormální",
       "definition": "Nález laboratorního vyšetření svědčící o vyšší než normální hladině enzymu gama-glutamyltransferázy v krevním vzorku. GGT katalyzuje přenos gama-glutamylové skupiny z gama-glutamylpeptidu na jiný peptid, aminokyselinu nebo vodu."
     },
     "10018748": {
@@ -2263,9 +2263,9 @@
       "definition": "Nález laboratorního vyšetření svědčící o zvýšení poměru protrombinového času pacienta k referenčnímu vzorku v krvi."
     },
     "10024574": {
-      "grade_2": ">1,5–2,0× ULN; >2,0–5,0× ULN a asymptomatický",
-      "grade_3": ">2,0–5,0× ULN se známkami nebo příznaky; >5,0× ULN a asymptomatický",
-      "grade_4": ">5,0× ULN se známkami nebo příznaky",
+      "grade_2": ">1,5–2,0× HLN; >2,0–5,0× HLN a asymptomatický",
+      "grade_3": ">2,0–5,0× HLN se známkami nebo příznaky; >5,0× HLN a asymptomatický",
+      "grade_4": ">5,0× HLN se známkami nebo příznaky",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšené hladině lipázy v biologickém vzorku."
     },
     "10025256": {
@@ -2301,9 +2301,9 @@
       "definition": "Nález laboratorního vyšetření svědčící o sníženém počtu trombocytů v krevním vzorku."
     },
     "10040139": {
-      "grade_2": ">1,5–2,0× ULN; >2,0–5,0× ULN a asymptomatický",
-      "grade_3": ">2,0–5,0× ULN se známkami nebo příznaky; >5,0× ULN a asymptomatický",
-      "grade_4": ">5,0× ULN se známkami nebo příznaky",
+      "grade_2": ">1,5–2,0× HLN; >2,0–5,0× HLN a asymptomatický",
+      "grade_3": ">2,0–5,0× HLN se známkami nebo příznaky; >5,0× HLN a asymptomatický",
+      "grade_4": ">5,0× HLN se známkami nebo příznaky",
       "definition": "Nález laboratorního vyšetření svědčící o zvýšené hladině amylázy v séru."
     },
     "10043770": {
