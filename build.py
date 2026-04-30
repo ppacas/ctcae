@@ -3,19 +3,18 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-DATA = json.loads((ROOT / "ctcae_v5.json").read_text())
 TR = json.loads((ROOT / "translations_cs.json").read_text())
-
-# Merge translations into the data records so the embedded payload is one flat list.
 PHRASES = TR.get("phrases", {})
-DETAILS = TR.get("details", {})
 TR_FIELDS = ["grade_1", "grade_2", "grade_3", "grade_4", "grade_5", "definition", "navigational_note"]
 
 CHANGE_TOKENS = [
     ("Clarification", "Upřesnění"),
     ("Addition", "Doplnění"),
     ("Deletion", "Odstranění"),
+    ("No Change", "Beze změny"),
+    ("No change", "Beze změny"),
     ("Primary SOC change", "Změna primárního SOC"),
+    ("Navigational Note", "Navigační poznámka"),
     ("Navigational note", "Navigační poznámka"),
     ("Definition", "Definice"),
     ("Grade", "Stupeň"),
@@ -30,26 +29,36 @@ def translate_change(en: str) -> str:
     return cs
 
 
-translated_fields = 0
-total_fields = 0
-for ae in DATA:
-    ae["soc_cs"] = TR["soc"].get(ae["soc"], "")
-    ae["term_cs"] = TR["terms"].get(ae["meddra_code"], "")
-    ae["change_cs"] = translate_change(ae["change"]) if ae["change"] else ""
-    overrides = DETAILS.get(ae["meddra_code"], {})
-    for f in TR_FIELDS:
-        en = ae[f].strip()
-        if not en:
-            ae[f + "_cs"] = ""
-            continue
-        total_fields += 1
-        cs = overrides.get(f) or PHRASES.get(en, "")
-        ae[f + "_cs"] = cs
-        if cs:
-            translated_fields += 1
+def annotate(data: list, version: str) -> tuple[int, int]:
+    """Add Czech fields to records in-place. Returns (translated, total) field counts."""
+    translated = total = 0
+    for ae in data:
+        ae["version"] = version
+        ae["soc_cs"] = TR["soc"].get(ae["soc"], "")
+        ae["term_cs"] = TR["terms"].get(ae["meddra_code"], "")
+        ae["change_cs"] = translate_change(ae["change"]) if ae["change"] else ""
+        for f in TR_FIELDS:
+            en = ae[f].strip()
+            if not en:
+                ae[f + "_cs"] = ""
+                continue
+            total += 1
+            cs = PHRASES.get(en, "")
+            ae[f + "_cs"] = cs
+            if cs:
+                translated += 1
+    return translated, total
 
-print(f"Field-level translation coverage: {translated_fields}/{total_fields} = {100*translated_fields//total_fields}%")
 
+V5 = json.loads((ROOT / "ctcae_v5.json").read_text())
+V6 = json.loads((ROOT / "ctcae_v6.json").read_text()) if (ROOT / "ctcae_v6.json").exists() else []
+t5, n5 = annotate(V5, "v5")
+t6, n6 = annotate(V6, "v6")
+print(f"v5 coverage: {t5}/{n5} = {100*t5//n5 if n5 else 0}%")
+if V6:
+    print(f"v6 coverage: {t6}/{n6} = {100*t6//n6 if n6 else 0}%")
+
+DATA = V5 + V6
 PAYLOAD = json.dumps(DATA, ensure_ascii=False, separators=(",", ":"))
 
 HTML = """<!doctype html>
@@ -57,7 +66,7 @@ HTML = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CTCAE v5.0 — vyhledávač nežádoucích účinků</title>
+<title>CTCAE — vyhledávač nežádoucích účinků</title>
 <style>
   :root {
     --bg: #fafafa;
@@ -119,6 +128,7 @@ HTML = """<!doctype html>
     cursor: pointer;
   }
   .controls .lang button.active { background: var(--accent); color: white; }
+  .controls .lang button:disabled { opacity: 0.4; cursor: not-allowed; }
   .stats { color: var(--muted); font-size: 13px; margin-left: auto; }
   main { padding: 18px 22px 60px; max-width: 1200px; margin: 0 auto; }
   .soc-group { margin-bottom: 24px; }
@@ -195,10 +205,14 @@ HTML = """<!doctype html>
 </head>
 <body>
 <header>
-  <h1>CTCAE v5.0 — vyhledávač nežádoucích účinků</h1>
-  <div class="sub">Common Terminology Criteria for Adverse Events, verze 5.0 (NCI/NIH, listopad 2017)</div>
+  <h1>CTCAE — vyhledávač nežádoucích účinků</h1>
+  <div class="sub" id="header-sub">Common Terminology Criteria for Adverse Events</div>
 </header>
 <div class="controls">
+  <div class="lang" role="group" aria-label="Verze CTCAE">
+    <button id="ver-v5" class="active" type="button">v5.0</button>
+    <button id="ver-v6" type="button">v6.0</button>
+  </div>
   <input id="q" type="search" placeholder="Hledat (česky, anglicky nebo MedDRA kód)…" autocomplete="off">
   <select id="soc">
     <option value="">Všechny orgánové systémy (SOC)</option>
@@ -217,28 +231,41 @@ HTML = """<!doctype html>
 </footer>
 <script>
 const DATA = __PAYLOAD__;
+const HAS_V6 = DATA.some(a => a.version === 'v6');
 
 const SOC_NAME_CS = {};
-const SOC_NAME_EN = {};
-DATA.forEach(ae => { SOC_NAME_CS[ae.soc] = ae.soc_cs; SOC_NAME_EN[ae.soc] = ae.soc; });
+DATA.forEach(ae => { SOC_NAME_CS[ae.soc] = ae.soc_cs; });
 
 const $q = document.getElementById('q');
 const $soc = document.getElementById('soc');
 const $main = document.getElementById('main');
 const $stats = document.getElementById('stats');
+const $headerSub = document.getElementById('header-sub');
 const $langs = { cs: document.getElementById('lang-cs'), en: document.getElementById('lang-en'), both: document.getElementById('lang-both') };
+const $vers = { v5: document.getElementById('ver-v5'), v6: document.getElementById('ver-v6') };
 
 let lang = 'cs';
+let version = 'v5';
+if (!HAS_V6 && $vers.v6) $vers.v6.disabled = true;
 
-// Populate SOC dropdown sorted by Czech name
-const socList = [...new Set(DATA.map(a => a.soc))]
-  .sort((a, b) => (SOC_NAME_CS[a] || a).localeCompare(SOC_NAME_CS[b] || b, 'cs'));
-socList.forEach(soc => {
-  const opt = document.createElement('option');
-  opt.value = soc;
-  opt.textContent = SOC_NAME_CS[soc] || soc;
-  $soc.appendChild(opt);
-});
+const VERSION_INFO = {
+  v5: 'Common Terminology Criteria for Adverse Events, verze 5.0 (NCI/NIH, listopad 2017)',
+  v6: 'Common Terminology Criteria for Adverse Events, verze 6.0 (NCI/NIH, leden 2026)',
+};
+
+function rebuildSocOptions() {
+  $soc.innerHTML = '<option value="">Všechny orgánové systémy (SOC)</option>';
+  const socList = [...new Set(DATA.filter(a => a.version === version).map(a => a.soc))]
+    .sort((a, b) => (SOC_NAME_CS[a] || a).localeCompare(SOC_NAME_CS[b] || b, 'cs'));
+  socList.forEach(soc => {
+    const opt = document.createElement('option');
+    opt.value = soc;
+    opt.textContent = SOC_NAME_CS[soc] || soc;
+    $soc.appendChild(opt);
+  });
+}
+rebuildSocOptions();
+$headerSub.textContent = VERSION_INFO[version];
 
 function escapeHtml(s) {
   return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -285,7 +312,8 @@ function render() {
   const query = norm(queryRaw);
   const socFilter = $soc.value;
 
-  let filtered = DATA;
+  let filtered = DATA.filter(a => a.version === version);
+  const totalForVersion = filtered.length;
   if (socFilter) filtered = filtered.filter(a => a.soc === socFilter);
   if (query) {
     filtered = filtered.filter(a =>
@@ -299,9 +327,9 @@ function render() {
     );
   }
 
-  $stats.textContent = filtered.length === DATA.length
+  $stats.textContent = filtered.length === totalForVersion
     ? filtered.length + ' nežádoucích účinků'
-    : filtered.length + ' z ' + DATA.length + ' nežádoucích účinků';
+    : filtered.length + ' z ' + totalForVersion + ' nežádoucích účinků';
 
   if (filtered.length === 0) {
     $main.innerHTML = '<div class="empty-state">Žádný nežádoucí účinek neodpovídá zadanému filtru.</div>';
@@ -354,7 +382,7 @@ function renderAE(ae, queryRaw) {
   const nav = pickText(ae.navigational_note, ae.navigational_note_cs);
   if (nav.text) meta += '<div class="meta-row"><span class="meta-label">Navigační poznámka:</span>' + nav.html + '</div>';
   const chg = pickText(ae.change, ae.change_cs);
-  if (chg.text) meta += '<div class="meta-row"><span class="meta-label">Změna ve verzi 5.0:</span>' + chg.html + '</div>';
+  if (chg.text) meta += '<div class="meta-row"><span class="meta-label">Změna v této verzi:</span>' + chg.html + '</div>';
 
   return '<details class="ae">'
     + '<summary>'
@@ -375,6 +403,18 @@ Object.entries($langs).forEach(([key, btn]) => {
     lang = key;
     Object.values($langs).forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    render();
+  });
+});
+Object.entries($vers).forEach(([key, btn]) => {
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return;
+    version = key;
+    Object.values($vers).forEach(b => b && b.classList.remove('active'));
+    btn.classList.add('active');
+    $headerSub.textContent = VERSION_INFO[version];
+    rebuildSocOptions();
     render();
   });
 });
